@@ -20,7 +20,7 @@ namespace WpfApp4
         {
             InitializeComponent();
         }
-
+        /*
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {
             (sender as FrameworkElement).Style = (Style)Resources["BigDocBox"];
@@ -30,5 +30,6 @@ namespace WpfApp4
         {
             (sender as FrameworkElement).Style = (Style)Resources["DocBox"];
         }
+        */
     }
 }

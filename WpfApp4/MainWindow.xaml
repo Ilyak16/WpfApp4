@@ -15,14 +15,34 @@
             <Setter Property="Margin" Value="10" />
             <Setter Property="Width" Value="100" />
             <Setter Property="Height" Value="100" />
-            <EventSetter Event="GotFocus" Handler="TextBox_GotFocus"/>
-            <EventSetter Event="LostFocus" Handler="TextBox_LostFocus"/>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="GotFocus">
+                    <BeginStoryboard>
+                        <Storyboard x:Name="AnimGotFocus">
+                            <DoubleAnimation  Storyboard.TargetProperty="(Width)" To="200" By=" 10"/>
+                            <DoubleAnimation  Storyboard.TargetProperty="(Height)" To="180" By=" 10"/>
+                            <DoubleAnimation  Storyboard.TargetProperty="(FontSize)" To="20" By=" 2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="LostFocus">
+                    <BeginStoryboard>
+                        <Storyboard x:Name="AnimLostFocus">
+                            <DoubleAnimation  Storyboard.TargetProperty="(Width)" To="100" By=" 10"/>
+                            <DoubleAnimation  Storyboard.TargetProperty="(Height)" To="100" By=" 10"/>
+                            <DoubleAnimation  Storyboard.TargetProperty="(FontSize)" To="12" By=" 2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+            <!--<EventSetter Event="GotFocus" Handler="TextBox_GotFocus"/>
+            <EventSetter Event="LostFocus" Handler="TextBox_LostFocus"/> -->
         </Style>
-        <Style BasedOn="{StaticResource DocBox}" TargetType="TextBox" x:Key="BigDocBox">
+        <!--<Style BasedOn="{StaticResource DocBox}" TargetType="TextBox" x:Key="BigDocBox">
             <Setter Property="FontSize" Value="20" />
             <Setter Property="Width" Value="200" />
             <Setter Property="Height" Value="180" />
-        </Style>
+        </Style>-->
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
@@ -55,7 +75,7 @@
             <TextBox Style="{StaticResource DocBox}"/>
             <TextBox Style="{StaticResource DocBox}" />
             <TextBox Style="{StaticResource DocBox}"/>
-            <TextBox Style="{StaticResource BigDocBox}"/>
+            <TextBox Style="{StaticResource DocBox}"/>
         </StackPanel>
     </Grid>
 </Window>
